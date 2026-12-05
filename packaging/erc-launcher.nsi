@@ -36,7 +36,12 @@ UninstallIcon "C:\Users\basti\source\repos\erc-launcher-110\apps\launcher\assets
 !define MUI_FINISHPAGE_RUN "$INSTDIR\erc-launcher.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "ERC Launcher jetzt starten"
 
+!define LIZENZ "C:\Users\basti\source\repos\erc-launcher-110\LICENSE"
+
 !insertmacro MUI_PAGE_WELCOME
+; Die PolyForm-Notiz muss jedem Empfaenger mitgeliefert werden; Seite und Dateien
+; decken das ab, LICENSE-AGPL gilt fuer den vor dem 17.11.2026 erhaltenen Teil.
+!insertmacro MUI_PAGE_LICENSE "${LIZENZ}"
 !define MUI_PAGE_CUSTOMFUNCTION_PRE VerzeichnisUeberspringen
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -87,6 +92,11 @@ Section "ERC Launcher" SecMain
   frei:
 
   File /r "${QUELLE}\*.*"
+
+  ; Lizenztexte neben das Programm, damit sie auch nach der Installation nachlesbar sind.
+  File "${LIZENZ}"
+  File "C:\Users\basti\source\repos\erc-launcher-110\LICENSE-AGPL"
+  File "C:\Users\basti\source\repos\erc-launcher-110\THIRD_PARTY.md"
 
   ; Die Liga-Mod wird nicht mehr mitgeliefert (noch nicht fertig). Wer sie aus einer
   ; frueheren Fassung hat, verliert sie hier — die Dateien liegen nur im Programmordner.
